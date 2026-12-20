@@ -944,5 +944,7 @@ footer p{margin:0}
       }, err => console.warn("db", err));
     }).catch(()=>{});
   }
+  window.VC = {allRows, go, LANG, NATIVE, esc, norm};   // used by mine.js (my supplements, reminders, widget)
 })();
 </script>
+<script src="mine.js"></script>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/vc_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/vc_widget_bg"
+    android:orientation="vertical"
+    android:padding="14dp">
+    <TextView android:id="@+id/vc_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#1F9461" android:textSize="12sp" android:textStyle="bold" />
+    <TextView android:id="@+id/vc_time" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#12332B" android:textSize="22sp" android:textStyle="bold" />
+    <TextView android:id="@+id/vc_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#56706A" android:textSize="13sp" />
+    <TextView android:id="@+id/vc_items" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:ellipsize="end" android:maxLines="3"
+        android:textColor="#12332B" android:textSize="14sp" />
+</LinearLayout>

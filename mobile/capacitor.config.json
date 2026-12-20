@@ -2,6 +2,17 @@
   "appId": "io.github.teokyriakop.vitamincompass",
   "appName": "Πυξίδα Βιταμινών",
   "webDir": "www",
-  "android": { "allowMixedContent": false },
-  "plugins": { "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#EEF5F1" } }
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#EEF5F1"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_vc",
+      "iconColor": "#1F9461"
+    }
+  }
 }
