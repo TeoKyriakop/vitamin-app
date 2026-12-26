@@ -323,14 +323,17 @@ footer p{margin:0}
     return prev[b.length];
   }
   const similar = (a, b) => { a = phon(a); b = phon(b); const d = lev(a, b); return 1 - d / Math.max(a.length, b.length, 1); };
+  // Greek letters typed for vitamin names ("β3", "δ3", "κ2", "β12") mean the Latin ones used in the index
+  const VL = {α:"a", β:"b", δ:"d", ε:"e", κ:"k"};
+  const vfix = s => s.replace(/(^| )([αβδεκ])(\d+)(?= |$)/g, (m, a, l, d) => a + VL[l] + d);
   function score(q, row){
     // full = every meaningful word of the query is found; partial matches never open an entry by themselves
-    const nq = norm(q); if(!nq) return {s:0, full:false};
+    const nq = vfix(norm(q)); if(!nq) return {s:0, full:false};
     const nn = norm(row[2]), kw = " " + row[4] + " ";
     if(nn === nq) return {s:100, full:true};
     if(kw.includes(" " + nq + " ")) return {s:90, full:true};
     if(nn.startsWith(nq + " ") || nn.startsWith(nq)) return {s:80, full:true};
-    const words = nq.split(" ").filter(w => w.length > 2 && !STOP.has(w));
+    const words = nq.split(" ").filter(w => (w.length > 2 || /\d/.test(w)) && !STOP.has(w));   // keep short codes like b3, d3, k2
     if(!words.length) return {s:0, full:false};
     const pk = phonKw(row);
     if(phon(row[2]) === phon(nq)) return {s:95, full:true};
@@ -944,7 +947,7 @@ footer p{margin:0}
       }, err => console.warn("db", err));
     }).catch(()=>{});
   }
-  window.VC = {allRows, go, LANG, NATIVE, esc, norm};   // used by mine.js (my supplements, reminders, widget)
+  window.VC = {allRows, go, LANG, NATIVE, esc, norm: s => vfix(norm(s))};   // used by mine.js (my supplements, reminders, widget)
 })();
 </script>
 <script src="mine.js"></script>
